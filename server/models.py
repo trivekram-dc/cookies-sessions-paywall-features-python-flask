@@ -20,7 +20,7 @@ class Article(db.Model):
     date = db.Column(db.DateTime, server_default=db.func.now())
 
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'))
-    account = db.relationship('User', back_populates='articles')
+    user = db.relationship('User', back_populates='articles')
 
     def __repr__(self):
         return f'Article {self.id} by {self.author}'
@@ -51,4 +51,4 @@ class UserSchema(Schema):
     id = fields.Int()
     name = fields.String()
 
-    articles = fields.Nested(ArticleSchema(exclude=("user",), many=True))
+    articles = fields.Nested(ArticleSchema(exclude=("user",)), many=True)
