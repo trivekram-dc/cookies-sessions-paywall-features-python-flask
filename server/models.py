@@ -1,7 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import MetaData
 from marshmallow import Schema, fields
-user_schema = user_schema
 
 metadata = MetaData(naming_convention={
     "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
@@ -46,10 +45,10 @@ class ArticleSchema(Schema):
     minutes_to_read = fields.Int()
     date = fields.DateTime()
 
-    account = fields.Nested(lambda: UserSchema(exclude=("articles",)))
+    user = fields.Nested(lambda: UserSchema(exclude=("articles",)))
 
 class UserSchema(Schema):
     id = fields.Int()
     name = fields.String()
 
-    articles = fields.Nested(ArticleSchema(exclude=("user",)))
+    articles = fields.Nested(ArticleSchema(exclude=("user",), many=True))
